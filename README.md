@@ -1,1 +1,0 @@
-# bakso-tiktok
