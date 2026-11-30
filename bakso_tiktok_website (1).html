@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#8f241b">
+<title>BAKSO TIKTOK — Pesan Online</title>
+<style>
+:root{--red:#92291f;--orange:#ef8b36;--cream:#fff8ee;--ink:#30251f;--muted:#776b62;--line:#eadbc9;--green:#237447}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(135deg,#7e201a,#b33b28);color:white;padding:34px 18px 28px;text-align:center}
+header .mark{font-size:42px}h1{font-size:clamp(30px,7vw,46px);line-height:1.05;margin:8px 0;letter-spacing:1px}header p{margin:8px 0 0;color:#ffe7d4}
+main{max-width:760px;margin:22px auto;padding:0 14px 40px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 5px 18px #5b2c1210}
+h2{font-size:19px;margin:0 0 12px;color:var(--red)}.hint{font-size:13px;color:var(--muted);margin:-5px 0 12px}
+.menu-item{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid #f1e8dd}.menu-item:last-child{border-bottom:0}
+.name{font-weight:700}.price{font-weight:700;color:var(--red);white-space:nowrap}
+.qty{display:flex;align-items:center;gap:9px}.qty button{border:0;background:#f8e9dc;color:var(--red);width:34px;height:34px;border-radius:10px;font-size:20px;font-weight:700;cursor:pointer}.qty output{min-width:18px;text-align:center;font-weight:700}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px}
+.choice{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:12px;padding:11px;cursor:pointer}.choice:has(input:checked){border-color:var(--orange);background:#fff4e8}
+input[type=checkbox],input[type=radio]{accent-color:var(--red);width:18px;height:18px}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;background:#fffdfb}textarea{min-height:88px;resize:vertical}
+.summary-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0}.total{font-size:21px;font-weight:800;color:var(--red);border-top:1px solid var(--line);margin-top:8px;padding-top:13px}
+.transfer-box{display:none;margin-top:14px;background:#fffaf3;border:1px solid var(--line);border-radius:14px;padding:14px}.transfer-box .account{padding:10px 0;border-bottom:1px solid var(--line)}.transfer-box .account:last-child{border-bottom:0}.account strong{display:block;color:var(--red)}.qris-box{display:none;margin-top:14px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}.qris-box img{display:block;width:min(100%,360px);height:auto;margin:0 auto}.qris-box p{font-size:13px;color:var(--muted);margin:8px 0 0}\n.primary{width:100%;border:0;border-radius:13px;background:var(--green);color:white;font-size:17px;font-weight:800;padding:15px;cursor:pointer}.primary:disabled{opacity:.45;cursor:not-allowed}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 15px 28px}
+@media(min-width:600px){main{padding-left:20px;padding-right:20px}.panel{padding:22px}}
+</style>
+</head>
+<body>
+<header><div class="mark">🍜</div><h1>BAKSO TIKTOK</h1><p>Bakso hangat, racik sesuai seleramu!</p></header>
+<main>
+<section class="panel">
+<h2>1. Pilih Bakso</h2><p class="hint">Bisa pesan lebih dari satu jenis. Atur jumlah dengan tombol + dan −.</p>
+<div id="menu"></div>
+</section>
+<section class="panel">
+<h2>2. Pilih pelengkap</h2><p class="hint">Pilih salah satu jenis pelengkap untuk pesananmu.</p>
+<div class="options" id="pelengkap">
+<label class="choice"><input type="radio" name="pelengkap" value="Mie putih aja" checked> Mie putih aja</label>
+<label class="choice"><input type="radio" name="pelengkap" value="Mie kuning aja"> Mie kuning aja</label>
+<label class="choice"><input type="radio" name="pelengkap" value="Sayur aja"> Sayur aja</label>
+<label class="choice"><input type="radio" name="pelengkap" value="Campur"> Campur</label>
+</div>
+</section>
+<section class="panel">
+<h2>3. Pilih bumbu tambahan</h2><p class="hint">Bebas pilih satu, beberapa, semuanya, atau tidak memilih. Semuanya GRATIS.</p>
+<div class="options">
+<label class="choice"><input type="checkbox" name="bumbu" value="Kecap"> Kecap</label>
+<label class="choice"><input type="checkbox" name="bumbu" value="Saos"> Saos</label>
+<label class="choice"><input type="checkbox" name="bumbu" value="Sambal"> Sambal</label>
+<label class="choice"><input type="checkbox" name="bumbu" value="Cuka"> Cuka</label>
+</div>
+</section>
+
+<section class="panel">
+<h2>4. Pilih metode pembayaran</h2><p class="hint">Pilih satu metode. Untuk QRIS atau transfer, detail pembayaran akan dikonfirmasi melalui WhatsApp.</p>
+<div class="options">
+<label class="choice"><input type="radio" name="pembayaran" value="Tunai (bayar saat ambil pesanan)" checked> 💵 Tunai — bayar saat ambil</label>
+<label class="choice"><input type="radio" name="pembayaran" value="QRIS"> 📱 QRIS</label>
+<label class="choice"><input type="radio" name="pembayaran" value="Transfer bank"> 🏦 Transfer bank</label>
+<label class="choice"><input type="radio" name="pembayaran" value="COD (bayar saat pesanan diterima)"> 🚚 COD — bayar saat diterima</label>
+</div>
+<div class="transfer-box" id="transferBox">
+<strong>Rekening tujuan transfer</strong>
+<p class="hint" style="margin:4px 0 10px">Pilih salah satu tujuan transfer berikut:</p>
+<label class="choice"><input type="radio" name="tujuan_transfer" value="DANA 083164467069 a.n. KARTIKA RIYANTO"> DANA</label>
+<div class="account"><strong>DANA: 083164467069</strong>a.n. KARTIKA RIYANTO</div>
+<label class="choice"><input type="radio" name="tujuan_transfer" value="BCA 3620772304 a.n. IBNU ABAS"> BCA</label>
+<div class="account"><strong>BCA: 3620772304</strong>a.n. IBNU ABAS</div>
+<p class="hint" style="margin:8px 0 0">Pastikan nama penerima sesuai sebelum transfer. Konfirmasi pembayaran melalui WhatsApp.</p>
+</div>
+<div class="qris-box" id="qrisBox">
+<strong>QRIS BAKSO TIK-TOK</strong>
+<img src="qris_bakso_tiktok.png" alt="QRIS pembayaran BAKSO TIK-TOK">
+<p>Scan QRIS ini untuk membayar. Pastikan nama merchant yang muncul adalah BAKSO TIK-TOK.</p>
+</div>
+</section>
+<section class="panel">
+<h2>5. Catatan pesanan</h2><textarea id="catatan" placeholder="Contoh: sambal dipisah, kuah jangan terlalu banyak..."></textarea>
+</section>
+<section class="panel">
+<h2>Ringkasan pesanan</h2><div id="ringkasan"><p class="hint">Pilih menu bakso untuk melihat ringkasan.</p></div>
+<div class="summary-row total"><span>Total</span><span id="total">Rp0</span></div>
+<p class="hint" style="margin:10px 0 0">Harga pelengkap dan bumbu tambahan: GRATIS.</p>
+</section>
+<button class="primary" id="pesan" disabled>Pesan melalui WhatsApp</button>
+</main>
+<footer>BAKSO TIKTOK · Terima kasih sudah memesan ❤️</footer>
+<script>
+const items=[
+ {name:"Bakso Urat",price:10000},
+ {name:"Bakso Telor",price:10000},
+ {name:"Bakso Porsi Sedang (Urat)",price:7000},
+ {name:"Bakso Kecil",price:5000}
+];
+const qty=items.map(()=>0), fmt=n=>"Rp"+n.toLocaleString("id-ID");
+const menu=document.getElementById("menu");
+items.forEach((it,i)=>{
+ const row=document.createElement("div");row.className="menu-item";
+ row.innerHTML=`<div><div class="name">${it.name}</div><div class="price">${fmt(it.price)}</div></div><div class="qty"><button type="button" aria-label="Kurangi ${it.name}" data-i="${i}" data-d="-1">−</button><output id="q${i}">0</output><button type="button" aria-label="Tambah ${it.name}" data-i="${i}" data-d="1">+</button></div>`;
+ menu.appendChild(row);
+});
+function updatePayment(){
+ const method=document.querySelector('input[name="pembayaran"]:checked')?.value||"";
+ document.getElementById("qrisBox").style.display=method==="QRIS"?"block":"none";
+ document.getElementById("transferBox").style.display=method==="Transfer bank"?"block":"none";
+}
+document.querySelectorAll('input[name="pembayaran"]').forEach(el=>el.addEventListener("change",updatePayment));
+updatePayment();
+menu.addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;const i=+b.dataset.i;qty[i]=Math.max(0,qty[i]+(+b.dataset.d));document.getElementById("q"+i).textContent=qty[i];render();});
+function render(){
+ const chosen=items.map((it,i)=>({...it,q:qty[i]})).filter(x=>x.q>0);
+ const total=chosen.reduce((s,x)=>s+x.price*x.q,0);
+ document.getElementById("total").textContent=fmt(total);
+ document.getElementById("pesan").disabled=chosen.length===0;
+ document.getElementById("ringkasan").innerHTML=chosen.length?chosen.map(x=>`<div class="summary-row"><span>${x.name} × ${x.q}</span><strong>${fmt(x.price*x.q)}</strong></div>`).join(""):'<p class="hint">Pilih menu bakso untuk melihat ringkasan.</p>';
+}
+document.getElementById("pesan").addEventListener("click",()=>{
+ const chosen=items.map((it,i)=>({...it,q:qty[i]})).filter(x=>x.q>0);
+ if(!chosen.length)return;
+ const total=chosen.reduce((s,x)=>s+x.price*x.q,0);
+ const pelengkap=document.querySelector('input[name="pelengkap"]:checked')?.value||"-";
+ const bumbu=[...document.querySelectorAll('input[name="bumbu"]:checked')].map(x=>x.value);
+ const pembayaran=document.querySelector('input[name="pembayaran"]:checked')?.value||"Tunai (bayar saat ambil pesanan)";
+ const tujuanTransfer=document.querySelector('input[name="tujuan_transfer"]:checked')?.value||"Belum dipilih";
+ if(pembayaran==="Transfer bank" && tujuanTransfer==="Belum dipilih"){alert("Silakan pilih tujuan transfer DANA atau BCA.");return;}
+ const catatan=document.getElementById("catatan").value.trim()||"-";
+ const lines=["Halo BAKSO TIKTOK, saya mau pesan:","",...chosen.map(x=>`• ${x.name} x${x.q} = ${fmt(x.price*x.q)}`),"",`Pelengkap: ${pelengkap}`,`Bumbu: ${bumbu.length?bumbu.join(", "):"Tidak ada"}`,"Tambahan: GRATIS",`Pembayaran: ${pembayaran}`,...(pembayaran==="Transfer bank"?[`Tujuan transfer: ${tujuanTransfer}`]:[]),`Catatan: ${catatan}`,"",`TOTAL: ${fmt(total)}`];
+ const url="https://wa.me/6283164467069?text="+encodeURIComponent(lines.join("\n"));
+ window.open(url,"_blank","noopener");
+});
+</script>
+</body>
+</html>
